@@ -1,23 +1,9 @@
-## Summary
+## 改了什么
 
-Describe the user-visible or verification outcome.
+<!-- 简述原来的问题、这次改了什么。有对应 Issue 时请附链接。 -->
 
-## Security boundaries
+## 做过哪些检查
 
-- [ ] External commands remain executable plus argv; mutation tokens are validated.
-- [ ] Network changes remain task-scoped; no global configuration is written.
-- [ ] Application-origin conflict protection and queue behavior are preserved or covered by focused tests.
-- [ ] No credentials, private ledgers, tester/recipient data, private manifests, binaries, or build products are included.
+<!-- 文档可列出读过的页面、点过的链接。代码请列实际运行的命令、结果，以及仍待验证的地方。 -->
 
-## Verification
-
-List exact commands and actual passed test counts. Skipped, ignored, filtered, todo, and assertion-free tests do not count.
-
-- [ ] Frontend tests meet or exceed the verified baseline.
-- [ ] Rust tests meet or exceed the verified baseline.
-- [ ] Relevant shell-contract, build, audit, and application checks pass.
-- [ ] Build products were directed outside the repository.
-
-## Publication-sensitive changes
-
-- [ ] This change does not alter license/copyright assertions, Bundle Identifier, repository owner, signing, tags, remotes, or release status without explicit approval.
+<!-- 若改动影响 Homebrew 命令、代理、应用冲突判断或任务队列，请说明相应回归测试。涉及许可证、签名或发布时，请注明维护者批准的范围。 -->

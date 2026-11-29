@@ -1,9 +1,11 @@
-# Support
+# 使用帮助与反馈
 
-BrewDesk is an unofficial public Alpha candidate. It is not a Homebrew support channel and does not provide a warranty or guaranteed response time.
+如果遇到安装、搜索或更新问题，请先看[已知限制](docs/KNOWN_LIMITATIONS.md)。如果想自己编译应用，请看[构建指南](docs/development.md)。
 
-For BrewDesk defects, use the repository's bug template after the public repository exists. Remove tokens, private inventories, user names, recipient information, proxy credentials, and sensitive absolute paths from logs. For potential vulnerabilities, follow `SECURITY.md` instead of opening a public technical report.
+- [报告故障 / Report a bug](https://github.com/Tsing-duan/brewdesk-homebrew/issues/new?template=bug_report.yml)。请写明源码版本、macOS 版本、芯片、操作步骤，以及屏幕上实际出现的提示。
+- [提功能建议 / Suggest a feature](https://github.com/Tsing-duan/brewdesk-homebrew/issues/new?template=feature_request.yml)。说说你当时想做什么，在哪一步遇到了不便。
+- [私下报告安全漏洞 / Report a vulnerability privately](https://github.com/Tsing-duan/brewdesk-homebrew/security/advisories/new)。只有维护者需要知道的安全细节请发到这里。
 
-Questions about Homebrew behavior should first be reproduced with the command preview shown by BrewDesk. Consult Homebrew's official documentation for Homebrew-specific policy and support; do not imply that BrewDesk is endorsed by Homebrew.
+公开反馈时，请先删去日志或截图里的用户名、个人路径、代理密码、令牌和私人软件清单。BrewDesk 由社区维护，回复时间取决于维护者的时间。
 
-Supported evidence for this candidate is Apple Silicon on macOS 26. Intel Macs and macOS 14 or 15 are not currently claimed as supported.
+如果同一个问题在终端里直接使用 Homebrew 也会出现，可以查阅 [Homebrew 官方帮助](https://docs.brew.sh/Troubleshooting)。

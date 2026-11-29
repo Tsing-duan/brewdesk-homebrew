@@ -1,33 +1,23 @@
-name: Feature request
-description: Propose a bounded improvement for the public Alpha
-title: "[Feature]: "
+name: 提功能建议 · Feature request
+description: 说说你想完成什么，以及现在哪里不方便。
+title: "[Feature] "
 labels: ["enhancement"]
 body:
   - type: textarea
     id: problem
     attributes:
-      label: User problem
-      description: Describe the observable problem before proposing implementation.
-    validations:
-      required: true
-  - type: textarea
-    id: evidence
-    attributes:
-      label: Evidence and current workaround
+      label: 你当时想做什么？
+      description: 请举个具体例子。可以用中文或英文。
     validations:
       required: true
   - type: textarea
     id: proposal
     attributes:
-      label: Bounded proposal
+      label: 希望怎样改进？
     validations:
       required: true
-  - type: checkboxes
-    id: boundaries
+  - type: textarea
+    id: evidence
     attributes:
-      label: Security boundaries
-      options:
-        - label: This proposal does not require global proxy or Homebrew configuration writes.
-          required: true
-        - label: I have not included private inventory, credentials, tester identity, recipient data, or private manifests.
-          required: true
+      label: 现在是怎么解决的？（选填）
+      description: 如需附截图，请先遮住私人信息和凭据。

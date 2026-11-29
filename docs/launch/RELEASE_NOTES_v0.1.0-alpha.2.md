@@ -1,39 +1,21 @@
-# BrewDesk v0.1.0-alpha.2 — 更新可靠性与界面维护
+# BrewDesk v0.1.0-alpha.2 · 升级结果检查与列表导航
 
-这是源码预发布版本，提供 GitHub 自动生成的源码归档，没有 `.app`、DMG 或 PKG 安装包。
+**此版本仅提供源码。** Assets 中的 ZIP 和 tar.gz 是源码压缩包，需要在 Apple Silicon Mac 上[自行构建 BrewDesk.app](https://github.com/Tsing-duan/brewdesk-homebrew/blob/main/docs/development.md)。下载源码不会替换已经安装的应用。
 
-## 更新内容
+## 这次改了什么
 
-- 更新后核对 Homebrew 安装记录和应用证据，改善下载进度解析与任务级网络路由。
-- 窄窗口导航保留文字标签；详情支持返回列表并保留结果与滚动位置。
-- 设置优先展示状态和下载线路，高级路径与可选翻译按需展开。
-- 更新兼容的 React、Tauri 和 Rust 依赖，包含 Tokio I/O 安全修补。
-- 同步中英文介绍、验证记录与真实原生应用截图。
+- 升级命令结束后，BrewDesk 会读取 Homebrew 的安装记录。对于声明了应用目标的 Cask，还会检查目标应用和主程序是否存在。下载多个文件时，进度会随文件切换重新计数。
+- 在窄窗口中打开软件详情，再返回时，原来的搜索结果和滚动位置都会保留。侧栏仍显示文字。打开设置就能看到 Homebrew 状态和下载线路，需要时再展开翻译和路径选项。
+- 修正了镜像可用性的判断，并更新了 React、Tauri 和部分 Rust 依赖，包括 Tokio 的 I/O 安全修复。[依赖变更](https://github.com/Tsing-duan/brewdesk-homebrew/blob/v0.1.0-alpha.2/docs/MAINTENANCE_2026-11.md)
 
-## 验证
+## 测过哪些环境
 
-实现提交 `ec1e9330229ca53025ddb95652406b81e3e56286` 通过 35 项前端测试、43 项 Rust 测试、外部应用构建、签名结构检查和秘密扫描。
+实现提交 [ec1e933](https://github.com/Tsing-duan/brewdesk-homebrew/commit/ec1e9330229ca53025ddb95652406b81e3e56286) 通过 35 项前端测试和 43 项 Rust 测试。CI 在 macOS 26 上运行，检查了应用构建、临时签名结构和源码中的凭据。搜索和设置页截图拍自 macOS 27.0.1 上运行的 arm64 应用。[实现提交的 CI](https://github.com/Tsing-duan/brewdesk-homebrew/actions/runs/42214098425) · [发布提交 9093c27 的 CI](https://github.com/Tsing-duan/brewdesk-homebrew/actions/runs/42218921028)
 
-- [实现提交的 CI（三项成功）](https://github.com/Tsing-duan/brewdesk-homebrew/actions/runs/42214098425)
-- [验证范围](https://github.com/Tsing-duan/brewdesk-homebrew/blob/v0.1.0-alpha.2/docs/verification-notes.md)
-- [维护说明](https://github.com/Tsing-duan/brewdesk-homebrew/blob/v0.1.0-alpha.2/docs/MAINTENANCE_2026-11.md)
+发布时 npm 和 RustSec 的漏洞条目均为零。RustSec 另列有两条警告，分别涉及停止维护的 `proc-macro-error` 和 `glib` 的内存安全问题。实际批量升级、升级后应用能否正常启动、macOS 权限提示和完整的辅助功能操作仍待验证。Intel 与 macOS 14/15 也未验证。[完整记录](https://github.com/Tsing-duan/brewdesk-homebrew/blob/v0.1.0-alpha.2/docs/verification-notes.md)
 
-npm 与 RustSec 审计均为零漏洞条目；Rust 仍保留 `proc-macro-error` 停止维护及 `glib` unsoundness 两项信息性警告。CI 在 macOS 26 上运行；公开截图来自 macOS 27.0.1 / arm64 的真实应用，截图只证明所展示的界面状态。
-
-## 限制
-
-- 暂无 Developer ID 签名、公证或公开安装包。
-- 真实批量升级、历史隐私权限提示、完整可访问性和全部应用启动仍需进一步验收。
-- 不宣称 Intel、macOS 14/15 或所有其他系统版本已兼容。
-- 应用内部版本仍为 `0.1.0` / build `1`；源码标签用于区分发布快照。
-- 更新源码不会自动替换本机旧应用。
+源码标签指向 [9093c27](https://github.com/Tsing-duan/brewdesk-homebrew/commit/9093c27e6bc4b6e5bbb910d1706564961afce912)，应用内部版本为 `0.1.0`（build `1`）。本版未发布经过 Developer ID 签名和 Apple 公证的安装包。
 
 ## English summary
 
-Source-only prerelease with update-result verification, task-scoped network routing,
-compact navigation and detail-return fixes, progressive disclosure in Settings,
-and compatible dependency updates. The implementation passed 35 frontend and
-43 Rust tests plus all three CI jobs. Native screenshots and bilingual documentation
-are refreshed. Two Rust advisory warnings remain disclosed. No application binary,
-notarization, universal accessibility conformance, or complete real-upgrade
-acceptance is claimed.
+After an upgrade, BrewDesk checks Homebrew’s installation records and looks for the app and its executable when the cask declares an app target. Returning from package details now keeps your search results and scroll position. This is a source-only release for Apple Silicon Macs. [Build instructions in English](https://github.com/Tsing-duan/brewdesk-homebrew/blob/main/docs/development.en.md)

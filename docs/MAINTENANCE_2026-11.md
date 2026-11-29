@@ -1,6 +1,8 @@
 # November 2026 maintenance
 
-## Dependency scope
+This record covers [v0.1.0-alpha.2](https://github.com/Tsing-duan/brewdesk-homebrew/releases/tag/v0.1.0-alpha.2).
+
+## Dependency updates
 
 This maintenance updates React and React DOM to 19.3.1, their type packages to
 19.3.0, the Tauri JavaScript API to 2.12.4, Rust Tauri to 2.12.5, plist to 1.10.3,
@@ -31,8 +33,7 @@ when `rust-objcopy` tried to strip the release build.
    restores focus to the list region. Wide windows retain the two-column layout.
 3. **Settings:** status and download routes come first. Optional translation and
    advanced Homebrew path settings use native disclosure controls; an unhealthy
-   environment expands the path section automatically. The header refresh now
-   actually rechecks the environment. The compact layout no longer reserves a
+   environment expands the path section automatically. The refresh button checks the Homebrew environment again. The compact layout no longer reserves a
    second grid row when no detail panel exists.
 
 The disclosure design follows [NN/G's progressive-disclosure guidance](https://www.nngroup.com/articles/progressive-disclosure/).

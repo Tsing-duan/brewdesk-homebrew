@@ -1,19 +1,9 @@
-# Security Policy
+# 安全问题报告 · Security policy
 
-## Supported scope
+**[私下报告漏洞 / Report a vulnerability privately](https://github.com/Tsing-duan/brewdesk-homebrew/security/advisories/new)**
 
-Security review currently covers the latest source on the public Alpha candidate branch. No signed, notarized, or production-supported binary is offered by this Stage A candidate.
+GitHub 已为这个仓库启用私密漏洞报告。请附上受影响的提交或版本、macOS 版本、问题的影响，以及删去个人信息后可以复现问题的最少步骤。如果知道问题已被实际利用，也请一并说明。请勿在公开 Issue 中披露漏洞细节。
 
-High-value boundaries include package-token validation, executable-plus-argv command construction, task-scoped network variables, prohibition of global configuration writes, application-origin conflict protection, operation queuing, local helper execution, and Tauri capabilities.
+Use the private reporting link above for security issues in the current public Alpha source. Include the revision, platform, likely impact, and steps to reproduce. Remove credentials, identifying paths, and private software inventories from attachments. Maintainers will review reports as time allows and coordinate disclosure with the reporter after a fix has been verified.
 
-## Reporting a vulnerability
-
-Do not publish an exploit, token, private package inventory, private manifest, tester identity, recipient label, or unredacted machine path in an issue.
-
-The final private reporting channel depends on the user-confirmed GitHub owner and repository settings. After the repository exists, use GitHub Private Vulnerability Reporting if it is enabled. If it is not available, open only a non-sensitive issue asking the maintainers to establish a private channel. Do not send secret material until the channel is verified.
-
-Include the affected revision, platform, impact, minimal sanitized reproduction, and whether the report is believed to be actively exploitable. Maintainers will acknowledge and triage reports as project capacity permits; no response-time SLA is promised for this Alpha.
-
-## Disclosure
-
-Coordinate public disclosure with maintainers after a fix and verification evidence exist. Never use a security report to test changes against another person's machine, Homebrew installation, or account without explicit authorization.
+涉及命令执行、下载线路、应用替换或任务队列的问题，可参考[安全模型](docs/SECURITY_MODEL.md)。普通故障请走[问题反馈](SUPPORT.md)。

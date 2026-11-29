@@ -1,9 +1,7 @@
 # Source Release Process
 
 The public repository is canonical. The first source prerelease,
-`v0.1.0-alpha.1`, was published on 2026-08-28. Early Stage A documents describe
-that initial export and its historical gates; their no-remote/no-tag rules are
-not requirements to erase the now-published repository.
+`v0.1.0-alpha.1`, was published on 2026-08-28. The [initial publication checklist](launch/PUBLICATION_CHECKLIST.md) records the steps taken before that release.
 
 ## Maintenance prereleases
 
@@ -15,7 +13,7 @@ not requirements to erase the now-published repository.
    secret scans, output boundaries, and native application checks. Evidence may
    be reused for unchanged implementation; identify its exact commit and limits.
 4. Refresh both READMEs, verification records, release notes, screenshot provenance,
-   and links. Capture native screenshots using `screenshots/CAPTURE_GUIDE.md`.
+   and links. For new native screenshots, follow the [capture guide](screenshots/CAPTURE_GUIDE.md).
 5. Check the exact staged public tree, local links, image metadata, secret-scan
    Canary, and complete Git history. Push without rewriting published history.
 6. Confirm the release commit and its CI status. Create a new tag at that exact

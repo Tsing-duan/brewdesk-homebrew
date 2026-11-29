@@ -10,7 +10,7 @@ Backend operations select a known executable and pass arguments as an array. Mut
 
 ## Network boundary
 
-Proxy and mirror variables are applied to the current child process only. Direct mode clears inherited proxy variables for that child. BrewDesk does not persist those settings globally. Details and limitations are in `NETWORK_ROUTING.md`.
+Proxy and mirror variables are applied to the current child process only. Direct mode clears inherited proxy variables for that child. BrewDesk does not persist those settings globally. See [how download routes work](NETWORK_ROUTING.md).
 
 ## Filesystem and application-origin boundary
 

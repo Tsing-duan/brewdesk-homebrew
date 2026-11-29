@@ -1,33 +1,16 @@
-# Architecture
+# How BrewDesk works
 
-BrewDesk is a local Tauri 2 application with a React/Vite frontend and a Rust backend. Two Swift helpers provide macOS-specific translation setup and execution. There is no cloud service or account tier in this source candidate.
+BrewDesk runs on the Mac. React renders the interface in a Tauri 2 window, Rust talks to Homebrew, and two Swift helpers handle local translation and its setup.
 
-## Components
+## From a click to a Homebrew command
 
-1. **React frontend** — renders search, package detail, operation history, command previews, network status, and recovery actions. `src/brewApi.ts` is the typed bridge to Tauri commands and supplies browser-preview mocks only when the Tauri runtime is absent.
-2. **Rust/Tauri backend** — discovers Homebrew, reads Homebrew metadata, validates targets, constructs argv, performs bounded network probes, classifies application conflicts, and serializes mutations through a single worker queue.
-3. **Native helpers** — compiled from `src-tauri/swift` into an external build root and referenced by the packaged application. Their final bundled identity and assets remain release gates.
-4. **Local data** — Homebrew command output and bounded caches stay on the user's machine. This candidate has no telemetry or inventory-upload path.
+1. The interface requests an operation through the typed bridge in [brewApi.ts](../src/brewApi.ts). A browser preview uses mock data when the Tauri runtime is absent.
+2. The Rust backend checks the action and package name, then builds the executable and its argument list. It chooses a download route and passes the corresponding environment to the child process.
+3. A single worker runs installs, removals, upgrades, and repairs in order. Read-only requests such as searches can run concurrently. Cancelling queued work removes it from the queue. Cancelling active work targets the running process.
+4. The interface receives progress events and command output. Package details and cached Homebrew metadata stay on the Mac.
 
-## Operation flow
+For casks that install apps, BrewDesk checks the destination and available installation records before proceeding. Some installers leave too little information to identify an existing app’s origin. [Security model](SECURITY_MODEL.md)
 
-```text
-UI request
-  -> typed Tauri command
-  -> validate action and package token
-  -> build executable + argv
-  -> choose task-level network environment
-  -> enqueue mutation
-  -> single worker starts child process
-  -> structured events and sanitized output return to UI
-```
+## Desktop build
 
-Read-only searches may use Homebrew metadata concurrently. State-changing Homebrew operations are queued. Cancellation distinguishes a queued operation from an active child process.
-
-## Trust boundaries
-
-Homebrew metadata, Cask artifacts, filesystem paths, network responses, and child-process output are not trusted merely because they are local. Application-origin detection is an evidence-based warning layer, not a universal installer provenance system. See `docs/SECURITY_MODEL.md`.
-
-## Build boundaries
-
-Repository files are source inputs only. Native helpers, Vite output, Cargo targets, Tauri bundles, and `.app` products belong in a private build root outside the repository. Final application verification reads the built `Info.plist` and Mach-O/code-signing structure; it does not require Gatekeeper or notarization success.
+The build compiles the Swift helpers, web frontend, and Rust backend outside the checkout. It bundles them into the Mac app, then checks its Info.plist, executable architecture, and local signature. [Build instructions](development.en.md)

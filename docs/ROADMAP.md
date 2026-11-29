@@ -1,19 +1,10 @@
-# Roadmap
+# 接下来想解决的问题
 
-This is a bounded Alpha roadmap, not a delivery promise.
+BrewDesk 已发布两个源码预览版。以下是后续想验证的事项，尚无发布日期。
 
-## Published source Alpha
+- 在日常使用的 Mac 上检查批量升级，包括升级失败后的恢复、更新后打开应用以及 macOS 是否再次询问权限。
+- 收集中文查找软件的实际例子，看看哪些名称搜不到，哪些报错让人不知道下一步怎么做。
+- 增加不同安装来源的样例，改进已有应用的冲突提醒。
+- 在更多系统或芯片上完成构建和运行测试后，再更新支持范围。发布可直接安装的应用前，还需完成相应版本的第三方许可整理、签名、公证和发布批准。
 
-- Complete source and asset rights review.
-- Confirm the final Bundle Identifier, Git identity, repository owner, and public metadata.
-- Meet frontend, Rust, dependency-audit, secret-scan, external-build, and application-verification gates.
-- The public repository is canonical; source prereleases retain explicit approval and verification gates.
-
-## Later validation
-
-- Gather real-user evidence for Chinese-first workflows and failure recovery.
-- Expand application-origin test fixtures without weakening conservative conflict protection.
-- Evaluate additional macOS versions or architectures only with real build and runtime evidence.
-- Consider signed and notarized binary distribution only after its separate rights and release gates pass.
-
-Cloud services, accounts, telemetry, AI features, and broad UI redesign are not part of the current public Alpha.
+[已知限制](KNOWN_LIMITATIONS.md) · [功能建议](https://github.com/Tsing-duan/brewdesk-homebrew/issues/new?template=feature_request.yml)

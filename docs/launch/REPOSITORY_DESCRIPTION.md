@@ -1,11 +1,5 @@
-# Repository Description — Draft
+# GitHub 仓库简介
 
-Suggested description:
+> BrewDesk 是 Mac 上的中文 Homebrew 客户端。可以用中文搜索软件，在安装、卸载或更新前查看命令。
 
-> Unofficial, Chinese-first Homebrew desktop client for Apple Silicon macOS, with visible commands, conservative app-conflict checks, serialized mutations, and task-scoped network routing.
-
-Suggested topics:
-
-`homebrew`, `macos`, `tauri`, `rust`, `react`, `apple-silicon`, `desktop-app`
-
-The intended repository name is `brewdesk-homebrew`. The GitHub owner and final repository URL remain intentionally omitted until the user provides their exact values. No separate homepage is planned.
+[仓库首页](https://github.com/Tsing-duan/brewdesk-homebrew) · 主题：`homebrew`、`macos`、`apple-silicon`、`desktop-app`、`tauri`、`rust`、`react`。

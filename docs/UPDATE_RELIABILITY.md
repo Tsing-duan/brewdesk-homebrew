@@ -1,6 +1,6 @@
-# Update reliability and validation
+# October 2026 update checks
 
-Updated: 2026-10-26. These changes retain the public Alpha identity, source-only distribution boundary, single mutation queue, and local data model.
+This record describes the October 26 changes to downloads, progress reporting, and post-upgrade checks. See the [November release record](verification-notes.md) for alpha.2.
 
 ## Changes
 
@@ -15,7 +15,7 @@ Updated: 2026-10-26. These changes retain the public Alpha identity, source-only
 
 The public source still contains no pre-generated curated Chinese description table, private inventories, tester records, or private runtime screenshots.
 
-## Current source verification
+## Checks run on October 26
 
 - Node.js 24 and Rust 1.98.0; exact dependencies from the lockfiles.
 - 32 frontend tests and 43 Rust tests pass without skipped or ignored cases. The public-only asset, command-injection, task-local environment, application-origin, and queue regressions remain included.

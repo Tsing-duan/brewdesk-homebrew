@@ -1,4 +1,4 @@
-# Publication Checklist — Draft Only
+# August 2026 archive · First publication checklist
 
 > Historical Stage A record, retained for provenance. The first source prerelease was published on 2026-08-28; statements below about an unpublished repository refer to that earlier preparation stage. For current status, see the [public releases](https://github.com/Tsing-duan/brewdesk-homebrew/releases) and current verification records.
 

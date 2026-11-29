@@ -2,7 +2,7 @@
 
 BrewDesk offers automatic, system-proxy, direct, and mirror-oriented routes for individual Homebrew tasks. The selected route affects only environment variables passed to the child process that performs that task.
 
-## Invariants
+## What each route changes
 
 - No mode changes macOS Network settings.
 - No mode writes Homebrew, Git, npm, Cargo, or shell-profile configuration.
@@ -11,7 +11,7 @@ BrewDesk offers automatic, system-proxy, direct, and mirror-oriented routes for 
 - Mirror mode supplies bounded Homebrew API and bottle variables only to that child. Git URL rules are applied through the bundled task-specific Git helper.
 - Credentials must not be embedded in recorded proxy URLs, logs, screenshots, or issue reports.
 
-Automatic selection uses bounded endpoint probes and local system evidence. A successful probe does not guarantee that every third-party Cask download host is reachable. A failed probe is diagnostic evidence, not permission to rewrite global configuration.
+Automatic selection uses bounded endpoint probes and local system evidence. A successful probe does not guarantee that every third-party Cask download host is reachable. A failed probe leaves the global configuration untouched.
 
 Probes follow redirects and inspect the final HTTP status. A curl exit code of zero alone is insufficient: 403, 404, and server errors are rejected. Only the GHCR registry entry point accepts its expected 401 authentication challenge. Git checks use the `info/refs?service=git-upload-pack` endpoint rather than a repository webpage. Loopback proxy discovery also recognizes Shadowrocket's `MacPacketTunnel` process; LAN listeners are excluded and every candidate is tested before selection.
 

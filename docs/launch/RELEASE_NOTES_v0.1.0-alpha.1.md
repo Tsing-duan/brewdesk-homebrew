@@ -1,44 +1,9 @@
-# BrewDesk v0.1.0-alpha.1 Release Notes — Draft
+# BrewDesk v0.1.0-alpha.1 · 首个公开源码版
 
-> Historical Stage A record, retained for provenance. The first source prerelease was published on 2026-08-28; statements below about an unpublished repository refer to that earlier preparation stage. For current status, see the [public releases](https://github.com/Tsing-duan/brewdesk-homebrew/releases) and current verification records.
+这是 BrewDesk 的首个公开版本。可以用中文搜索 Homebrew 软件，查看已安装的版本和依赖，在安装、卸载或升级前预览命令。目标位置已有其他来源的应用时，BrewDesk 会提示可能的冲突。下载时可为当前任务选择代理、直连或镜像。
 
-Status: publication draft only. No tag or Release exists, and binary distribution is not approved.
+**下载项只有源码。** Assets 里的 ZIP 和 tar.gz 都需要解压后自行构建。在 Apple Silicon Mac 上准备好[这个版本的构建环境](https://github.com/Tsing-duan/brewdesk-homebrew/blob/v0.1.0-alpha.1/README.md#source-verification)，设置好 `PUBLIC_BUILD_ROOT` 并安装依赖后，运行 `npm run app:build` 生成桌面应用。
 
-## Summary
+该版本在 Apple Silicon、macOS 26 上构建。发布时有 18 项前端测试、34 项 Rust 测试通过。Intel 和 macOS 14/15 未经验证，项目未提供经过 Developer ID 签名和 Apple 公证的安装包。[首版检查记录](https://github.com/Tsing-duan/brewdesk-homebrew/blob/v0.1.0-alpha.1/docs/AUDIT_SUMMARY.md) · [首版已知限制](https://github.com/Tsing-duan/brewdesk-homebrew/blob/v0.1.0-alpha.1/docs/KNOWN_LIMITATIONS.md)
 
-BrewDesk is an unofficial, Chinese-first Homebrew desktop client for Apple Silicon Macs. This first public Alpha source candidate focuses on visible command execution, conservative application-conflict checks, serialized Homebrew mutations, and task-scoped network routing that does not rewrite global Homebrew or shell configuration.
-
-## Source candidate highlights
-
-- Search Formulae and Casks with English names, Chinese names, and curated local aliases.
-- Preview Homebrew commands before mutation operations.
-- Queue install, uninstall, upgrade, and repair mutations through one worker.
-- Protect existing applications when available path and receipt evidence indicate a source conflict.
-- Apply proxy, direct, or mirror settings only to the current child process.
-- Keep build products, audit artifacts, and private distribution material outside the public source tree.
-
-## Version mapping
-
-- Application version and `CFBundleShortVersionString`: `0.1.0`
-- `CFBundleVersion`: `1`
-- Planned prerelease tag: `v0.1.0-alpha.1`
-
-The approved Bundle Identifier is `io.github.tsing-duan.brewdesk`. Final version-mapping evidence is recorded by Stage A against the built application's `Info.plist`; it does not constitute binary-distribution approval.
-
-## Verification status
-
-- Frontend tests: 18 passed, 0 failed.
-- Rust tests: 34 passed, 0 failed, 0 ignored.
-- Source web build, native helper builds, and the final ad-hoc-signed `.app` build: completed outside the repository.
-- Built application mapping: `io.github.tsing-duan.brewdesk`, version `0.1.0`, bundle version `1`, minimum macOS `26.0`, arm64 main executable and two arm64 helpers.
-- npm dependency advisories: none reported.
-- RustSec known vulnerabilities: none reported; separately classified maintenance and target-specific warnings remain documented for manual review.
-
-## Not included or approved
-
-- No signed, notarized, or publicly distributable application binary.
-- No Intel support claim and no macOS 14 or 15 support claim.
-- No Homebrew endorsement, partnership, or official status.
-- No publication approval until the final Git history scan, candidate review, and explicit Stage B approval are complete.
-
-See `docs/KNOWN_LIMITATIONS.md`, `docs/AUDIT_SUMMARY.md`, `LICENSE`, and `NOTICE.md` before publication.
+BrewDesk 是独立项目，与 Homebrew 官方无隶属关系。源码采用 [MIT 许可证](https://github.com/Tsing-duan/brewdesk-homebrew/blob/v0.1.0-alpha.1/LICENSE)，第三方依赖见[许可声明](https://github.com/Tsing-duan/brewdesk-homebrew/blob/v0.1.0-alpha.1/NOTICE.md)。

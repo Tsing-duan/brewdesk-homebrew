@@ -4,13 +4,13 @@ This document covers assets distributed as part of the BrewDesk source release. 
 
 ## Application icon
 
-The BrewDesk application icon was generated specifically for this project with OpenAI Codex at the user's direction. It was produced in two stages: Codex first generated a BrewDesk-specific barrel-and-mug draft, then used only that generated draft as the reference for the final liquid-glass variant.
+The BrewDesk application icon was generated for BrewDesk with OpenAI Codex at the project owner’s request. The first image showed a barrel and a mug. That draft was the sole visual reference for the final glass-style icon.
 
 No user-supplied or third-party image, logo, icon library, template, bundled font, webpage image, or copied SVG/path data was used. The icon does not include a Homebrew, Apple, GitHub, or OpenAI logo. BrewDesk does not claim that the generated design is unique, does not claim exclusive trademark rights, and does not claim endorsement by OpenAI or Homebrew.
 
 The retained raster master is:
 
-`design/brewdesk-icon-liquid-glass.png`
+[design/brewdesk-icon-liquid-glass.png](../design/brewdesk-icon-liquid-glass.png)
 
 It is a flattened 1254×1254 RGB PNG. No layered or vector source exists. The master remains editable with ordinary raster tools, while the exact generated pixels are identified by SHA-256.
 
@@ -20,7 +20,7 @@ The complete platform icon set was produced from that one master with the projec
 npm run tauri -- icon design/brewdesk-icon-liquid-glass.png
 ```
 
-The Stage A generation used Tauri CLI 2.11.4. Hashes for the master and every generated output are recorded in `docs/ICON_ASSET_SHA256.txt`.
+The Stage A generation used Tauri CLI 2.11.4. Hashes for the master and every generated output are listed in the [icon checksum file](ICON_ASSET_SHA256.txt).
 
 ## Fonts
 

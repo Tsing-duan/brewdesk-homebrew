@@ -1,0 +1,11 @@
+name: 请求私下联系 · Request private contact
+description: 就社区行为联系维护者，请勿在这里提供事件细节。
+title: "请求维护者提供私下联系方式"
+body:
+  - type: checkboxes
+    id: contact
+    attributes:
+      label: 公开联系请求
+      options:
+        - label: 我希望维护者提供私下联系方式。
+          required: true
